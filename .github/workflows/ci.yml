@@ -25,7 +25,7 @@ jobs:
       TEST_IMAGE_NAME: ${{env.IMAGE_NAME}}:${{ steps.short-sha.outputs.sha }}
       TEST_IMAGE_TAG: ${{ steps.short-sha.outputs.sha }}
     steps:
-      - uses: benjlevesque/short-sha@v1.2
+      - uses: benjlevesque/short-sha@56c9032868f85fc82058ff0793e58ab97bb2b856 # v1.2
         id: short-sha
 
   lint:
@@ -33,8 +33,8 @@ jobs:
     runs-on: ubuntu-20.04
     needs: prepare
     steps:
-      - uses: actions/checkout@v2
-      - uses: hadolint/hadolint-action@v1.6.0
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
+      - uses: hadolint/hadolint-action@d7b38582334d9ac11c12021c16f21d63015fa250 # v1.6.0
 
   build:
     name: "Build and Test"
@@ -43,14 +43,14 @@ jobs:
     env:
       TEST_IMAGE_NAME: ${{ needs.prepare.outputs.TEST_IMAGE_NAME }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
 
       - name: Get current date
         id: date
         run: echo "::set-output name=date::$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
 
       - name: Build Docker Image
-        uses: docker/build-push-action@v2
+        uses: docker/build-push-action@ac9327eae2b366085ac7f6a2d02df8aa8ead720a # v2.10.0
         with:
           context: .
           push: false
@@ -68,7 +68,7 @@ jobs:
         run: docker save -o image.tar.gz $TEST_IMAGE_NAME
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@82c141cc518b40d92cc801eee768e7aafc9c2fa2 # v2.3.1
         with:
           name: image
           path: image.tar.gz
@@ -80,10 +80,10 @@ jobs:
     env:
       TEST_IMAGE_NAME: ${{ needs.prepare.outputs.TEST_IMAGE_NAME }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
 
       - name: Download image artifact
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@cbed621e49e4c01b044d60f6c80ea4ed6328b281 # v2.1.1
         with:
           name: image
 
@@ -106,13 +106,13 @@ jobs:
       TEST_IMAGE_NAME: ${{ needs.prepare.outputs.TEST_IMAGE_NAME }}
     steps:
       - name: Download image artifact
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@cbed621e49e4c01b044d60f6c80ea4ed6328b281 # v2.1.1
         with:
           name: image
       - name: Load Docker image
         run: docker load < image.tar.gz
 
-      - uses: azure/container-scan@v0
+      - uses: azure/container-scan@f9af925b897d8af5f7e0026b8bca9346261abc93 # v0.1
         with:
           image-name: ${{ env.TEST_IMAGE_NAME }}
 
@@ -125,10 +125,10 @@ jobs:
       TEST_IMAGE_NAME: ${{ needs.prepare.outputs.TEST_IMAGE_NAME }}
       TEST_IMAGE_TAG: ${{ needs.prepare.outputs.TEST_IMAGE_TAG }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
 
       - name: Download image artifact
-        uses: actions/download-artifact@v2
+        uses: actions/download-artifact@cbed621e49e4c01b044d60f6c80ea4ed6328b281 # v2.1.1
         with:
           name: image
 
@@ -138,7 +138,7 @@ jobs:
       - run: docker image ls
 
       - name: Release
-        uses: cycjimmy/semantic-release-action@v2.7.0
+        uses: cycjimmy/semantic-release-action@5982a02995853159735cb838992248c4f0f16166 # v2.7.0
         with:
           semantic_version: 18
           extra_plugins: |
@@ -154,7 +154,7 @@ jobs:
           DOCKER_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
 
       - name: Update Docker Hub Description
-        uses: peter-evans/dockerhub-description@v2
+        uses: peter-evans/dockerhub-description@616d1b63e806b630b975af3b4fe3304307b20f40 # v2.4.3
         env:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USER }}
           DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
