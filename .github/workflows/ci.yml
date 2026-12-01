@@ -60,7 +60,7 @@ jobs:
           tags: ${{ env.TEST_IMAGE_NAME }}
 
       - name: Container Structure test
-        uses: brpaz/structure-tests-action@master
+        uses: brpaz/structure-tests-action@dac5ee013c28d64b5da3ec7cf0b0cb8b22027cf6 # 1.4.0
         with:
           image: ${{ env.TEST_IMAGE_NAME }}
 
